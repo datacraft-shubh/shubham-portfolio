@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Kumar | Aspiring Data Analyst</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b0e;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    border-bottom: 1px solid #25252b;
+    position: sticky;
+    top: 0;
+    background: #0b0b0e;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #8175ff;
+}
+
+.hero {
+    max-width: 1100px;
+    margin: auto;
+    padding: 110px 30px;
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.profile {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #7165e8;
+}
+
+.intro {
+    flex: 1;
+}
+
+.tag {
+    color: #9185ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #aaa;
+    max-width: 650px;
+    margin: 15px 0 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #7065ed;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+.btn:hover {
+    background: #574bd0;
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid #555;
+}
+
+section {
+    padding: 75px 10%;
+    border-top: 1px solid #222;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+section p {
+    color: #aaa;
+    max-width: 850px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background: #191922;
+    border: 1px solid #343344;
+    padding: 12px 25px;
+    border-radius: 7px;
+    color: #c6c0ff;
+}
+
+.project {
+    background: #15151c;
+    border: 1px solid #292936;
+    padding: 28px;
+    border-radius: 12px;
+    max-width: 750px;
+}
+
+.project h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.project a {
+    color: #9185ff;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    border-top: 1px solid #222;
+}
+
+@media(max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 20px;
+        gap: 30px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+    }
+
+    section {
+        padding: 55px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Shubham.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+
+    <img src="assets/profile.jpg"
+         alt="Shubham Kumar"
+         class="profile">
+
+    <div class="intro">
+        <div class="tag">DATA ANALYST · INDIA</div>
+
+        <h1>Shubham Kumar</h1>
+
+        <h2>Aspiring Data Analyst</h2>
+
+        <p>
+            I am passionate about data analytics and solving
+            business problems using data. I use SQL, Python
+            and Power BI to transform raw data into meaningful
+            business insights.
+        </p>
+
+        <a href="#projects" class="btn">View My Projects</a>
+        <a href="#contact" class="btn outline">Get In Touch</a>
+    </div>
+
+</div>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p>
+        I am an aspiring Data Analyst with a strong interest
+        in data analysis, business intelligence and
+        data-driven decision making. I enjoy working with
+        datasets, finding patterns and communicating insights
+        through dashboards and visualizations.
+    </p>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills">
+        <div class="skill">SQL</div>
+        <div class="skill">Python</div>
+        <div class="skill">Power BI</div>
+        <div class="skill">Excel</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">NumPy</div>
+        <div class="skill">Matplotlib</div>
+        <div class="skill">Seaborn</div>
+        <div class="skill">BigQuery</div>
+        <div class="skill">MySQL</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="project">
+        <h3>E-Commerce User Behavior & Revenue Analysis</h3>
+
+        <p>
+            An end-to-end analytics project using SQL,
+            Python and Power BI to analyze user behavior,
+            revenue performance, sales funnel, customer
+            retention and RFM segmentation.
+        </p>
+
+        <a href="https://github.com/datascishubham/data-analyst-projects"
+           target="_blank">
+           View Project on GitHub →
+        </a>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+
+    <p>
+        I am open to opportunities in Data Analytics.
+        Feel free to connect with me.
+    </p>
+
+    <p style="margin-top:20px;">
+        GitHub:
+        <a href="https://github.com/datacraft-shubh"
+           style="color:#9185ff;">
+           Visit My GitHub
+        </a>
+    </p>
+</section>
+
+<footer>
+    © 2026 Shubham Kumar | Aspiring Data Analyst
+</footer>
+
+</body>
+</html>
