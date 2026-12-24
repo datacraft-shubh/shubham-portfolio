@@ -6,647 +6,1130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shubham Kumar | Data Analyst</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root {
-    --bg: #0b0e14;
-    --panel: #141920;
-    --card: #192230;
-    --blue: #8bdcf5;
-    --text: #f2f4f8;
-    --muted: #a5adba;
+    --bg: #0b0b10;
+    --panel: #14141d;
+    --card: #191923;
+    --purple: #8b7cff;
+    --lavender: #b5aaff;
+    --text: #f2f0ff;
+    --muted: #a3a0b5;
+    --border: #292737;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
 
 body {
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', sans-serif;
+    line-height: 1.7;
 }
 
-/* LEFT SIDEBAR */
+a { color: inherit; text-decoration: none; }
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
 .sidebar {
-    width: 285px;
+    width: 270px;
     height: 100vh;
     position: fixed;
-    top: 0;
     left: 0;
-    background: var(--panel);
-    padding: 30px 15px;
+    top: 0;
+    background: #12121a;
+    border-right: 1px solid var(--border);
+    padding: 35px 20px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    z-index: 10;
+    z-index: 100;
 }
 
-.profile-img {
+.profile {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile img {
     width: 145px;
     height: 145px;
+    border-radius: 22px;
     object-fit: cover;
-    border-radius: 18px;
-    border: 3px solid #202a36;
+    border: 2px solid var(--purple);
+    margin-bottom: 15px;
 }
 
-.sidebar h2 {
-    margin-top: 17px;
+.profile h2 {
     font-size: 23px;
+    font-weight: 800;
 }
 
-.sidebar h2 span,
-.blue {
-    color: var(--blue);
-}
+.profile h2 span { color: var(--purple); }
 
-.role {
+.profile p {
     color: var(--muted);
-    margin-top: 9px;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-links a {
+    padding: 12px 15px;
+    border-radius: 9px;
+    color: var(--muted);
     font-size: 14px;
+    transition: .25s;
 }
 
-.nav {
-    width: 100%;
-    margin-top: 40px;
-}
-
-.nav a {
-    display: block;
-    padding: 15px 20px;
-    margin: 5px 0;
-    border-radius: 5px;
-    color: #c3cad4;
-    text-decoration: none;
-    font-size: 15px;
-    transition: 0.2s;
-}
-
-.nav a i {
+.nav-links a i {
     width: 28px;
+    color: var(--purple);
 }
 
-.nav a:hover,
-.nav a.active {
-    background: var(--blue);
-    color: #101820;
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--purple);
+    color: #100e1b;
 }
 
-.social {
+.nav-links a:hover i,
+.nav-links a.active i { color: #100e1b; }
+
+.social-links {
     margin-top: auto;
     display: flex;
+    justify-content: center;
     gap: 22px;
+    padding-top: 25px;
 }
 
-.social a {
+.social-links a {
     color: var(--muted);
-    font-size: 21px;
+    font-size: 19px;
 }
 
-.social a:hover {
-    color: var(--blue);
-}
+.social-links a:hover { color: var(--purple); }
 
-/* MAIN CONTENT */
-main {
-    margin-left: 285px;
+/* MAIN */
+.main {
+    margin-left: 270px;
+    width: calc(100% - 270px);
     padding: 35px;
 }
 
-section {
-    background: #11161e;
-    border: 1px solid #202a36;
-    border-radius: 15px;
-    padding: 55px 50px;
+.section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 45px;
     margin-bottom: 30px;
-    min-height: 300px;
 }
 
-.eyebrow {
-    color: var(--blue);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 2px;
+.section-label {
+    color: var(--purple);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
     text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-h1 {
-    font-size: 48px;
-    line-height: 1.2;
-    margin-bottom: 15px;
 }
 
 .section-title {
-    font-size: 34px;
+    font-size: 32px;
     margin-bottom: 30px;
 }
 
-.section-title span {
-    color: var(--blue);
-}
+.section-title span { color: var(--purple); }
 
+/* HERO */
 .hero {
-    min-height: 460px;
+    min-height: 430px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(139,124,255,.16), transparent 35%),
+      var(--panel);
 }
 
-.hero p,
-.about-text {
+.hero .hello {
+    color: var(--purple);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span { color: var(--purple); }
+
+.hero h3 {
+    font-size: 21px;
     color: var(--muted);
-    line-height: 1.9;
-    max-width: 750px;
+    font-weight: 500;
+    margin-bottom: 20px;
 }
 
 .hero p {
-    font-size: 17px;
-}
-
-.buttons {
-    display: flex;
-    gap: 15px;
-    margin-top: 28px;
-    flex-wrap: wrap;
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 25px;
 }
 
 .btn {
     display: inline-block;
-    padding: 13px 22px;
-    background: var(--blue);
-    color: #101820;
-    text-decoration: none;
-    border-radius: 6px;
+    background: var(--purple);
+    color: #100e1b;
+    padding: 12px 22px;
+    border-radius: 8px;
     font-weight: 700;
     font-size: 14px;
+    transition: .25s;
 }
 
-.btn.outline {
+.btn:hover {
+    background: var(--lavender);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
     background: transparent;
-    color: var(--blue);
-    border: 1px solid var(--blue);
+    color: var(--purple);
+    border: 1px solid var(--purple);
+    margin-left: 10px;
 }
 
-/* CARDS */
-.grid {
+/* ABOUT */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-text { color: var(--muted); }
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.info-card {
+    background: var(--card);
+    padding: 17px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.info-card small {
+    color: var(--purple);
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.info-card strong { font-size: 13px; }
+
+/* EDUCATION & EXPERIENCE */
+.timeline {
+    border-left: 2px solid var(--purple);
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 28px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--purple);
+}
+
+.timeline-card h3 { font-size: 19px; margin-bottom: 7px; }
+.timeline-card .meta { color: var(--purple); font-size: 13px; margin-bottom: 12px; }
+.timeline-card p { color: var(--muted); font-size: 14px; }
+
+/* SKILLS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .25s;
+}
+
+.skill-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+}
+
+.skill-card i {
+    font-size: 25px;
+    color: var(--purple);
+    margin-bottom: 12px;
+}
+
+.skill-card h3 { font-size: 16px; margin-bottom: 8px; }
+.skill-card p { font-size: 13px; color: var(--muted); }
+
+/* COURSES */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.course {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.course h3 { font-size: 16px; }
+.course p { color: var(--muted); font-size: 13px; }
+
+/* PROJECTS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.project-cover {
+    min-height: 190px;
+    padding: 25px;
+    background: linear-gradient(135deg, #211d45, #151522);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+.project-cover i {
+    font-size: 50px;
+    color: var(--purple);
+}
+
+.project-cover span {
+    font-family: 'Space Mono', monospace;
+    color: var(--lavender);
+    font-size: 12px;
+}
+
+.project-content { padding: 24px; }
+.project-content h3 { font-size: 20px; margin-bottom: 10px; }
+.project-content .highlight { color: var(--purple); font-style: italic; font-size: 14px; margin-bottom: 15px; }
+.project-content p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tags span {
+    background: #27233f;
+    color: var(--lavender);
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+}
+
+.project-link {
+    color: var(--purple);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+}
+
+/* SERVICES */
+.services-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
 }
 
-.card {
+.service-card {
     background: var(--card);
     padding: 25px;
-    border-radius: 10px;
-    border: 1px solid #222e3d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-.card h3 {
-    margin-bottom: 12px;
-    color: var(--blue);
+.service-card i {
+    color: var(--purple);
+    font-size: 27px;
+    margin-bottom: 15px;
 }
 
-.card p,
-.card li {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
+.service-card h3 { margin-bottom: 8px; }
+.service-card p { color: var(--muted); font-size: 13px; }
 
-.card ul {
-    padding-left: 18px;
-    margin-top: 10px;
-}
-
-/* TECH STACK */
-.skill-grid {
+/* CONTACT */
+.contact-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: var(--card);
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.contact-item i {
+    font-size: 23px;
+    color: var(--purple);
+}
+
+.contact-item small { color: var(--muted); display: block; }
+.contact-item strong { font-size: 13px; }
+
+/* PROJECT MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    z-index: 500;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    max-width: 1000px;
+    margin: 25px auto;
+    background: #111119;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
     gap: 15px;
 }
 
-.skill {
+.modal-header p { color: var(--muted); font-size: 13px; }
+.close-modal {
+    border: 1px solid var(--border);
     background: var(--card);
-    padding: 22px 10px;
-    border-radius: 9px;
+    color: white;
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal-body { padding: 30px; }
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.metric {
+    background: var(--card);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     text-align: center;
-    border: 1px solid #222e3d;
-    transition: 0.2s;
 }
 
-.skill:hover {
-    transform: translateY(-5px);
-    border-color: var(--blue);
-}
+.metric h2 { color: var(--purple); font-size: 28px; }
+.metric p { color: var(--muted); font-size: 12px; }
 
-.skill i {
-    font-size: 30px;
-    color: var(--blue);
-    margin-bottom: 12px;
-}
-
-.skill p {
-    font-size: 14px;
-}
-
-/* PROJECTS */
-.project {
-    margin-bottom: 18px;
-}
-
-.tag {
-    display: inline-block;
-    color: var(--blue);
-    background: #243443;
-    padding: 6px 10px;
-    margin: 12px 5px 0 0;
-    border-radius: 4px;
+.modal-section { margin: 28px 0; }
+.modal-section h3 {
+    color: var(--purple);
+    font-family: 'Space Mono', monospace;
     font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
-.project a {
-    display: inline-block;
-    margin-top: 16px;
-    color: var(--blue);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.project a:hover {
-    text-decoration: underline;
-}
-
-/* CONTACT */
-.contact-list p {
+.modal-section p,
+.modal-section li {
     color: var(--muted);
-    margin: 15px 0;
+    font-size: 14px;
+    margin-bottom: 10px;
 }
 
-.contact-list i {
-    color: var(--blue);
-    width: 25px;
+.modal-section ul { padding-left: 20px; }
+
+.dashboard-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
 }
 
+.dashboard-tabs button {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.dashboard-tabs button.active {
+    color: var(--purple);
+    border-bottom: 2px solid var(--purple);
+}
+
+.dashboard-preview {
+    min-height: 230px;
+    border: 1px dashed var(--purple);
+    background: var(--card);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.dashboard-preview img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.dashboard-preview img[hidden] { display: none; }
+
+.modal-footer {
+    padding: 22px 30px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.modal-footer a { color: var(--purple); }
+
+/* FOOTER */
 footer {
     text-align: center;
-    color: #7f8997;
-    padding: 20px;
+    color: var(--muted);
     font-size: 13px;
+    padding: 25px;
 }
 
-/* MOBILE RESPONSIVE */
-@media(max-width: 900px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 20px;
-    }
+footer span { color: var(--purple); }
 
-    .nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin-top: 20px;
-    }
-
-    .nav a {
-        padding: 10px;
-    }
-
-    .social {
-        margin-top: 20px;
-    }
-
-    main {
-        margin-left: 0;
-        padding: 15px;
-    }
-
-    section {
-        padding: 35px 22px;
-    }
+/* MOBILE */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 200;
+    background: var(--purple);
+    color: #100e1b;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
-@media(max-width: 600px) {
-    h1 {
-        font-size: 34px;
-    }
+@media(max-width: 950px) {
+    .sidebar { transform: translateX(-100%); transition: .3s; }
+    .sidebar.show { transform: translateX(0); }
+    .mobile-menu { display: block; }
+    .main { margin-left: 0; width: 100%; padding: 15px; padding-top: 75px; }
+    .section { padding: 28px 22px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+}
 
-    .section-title {
-        font-size: 27px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .skill-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@media(max-width: 650px) {
+    .skills-grid, .projects-grid, .services-grid, .course-list { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 39px; }
+    .section-title { font-size: 26px; }
+    .modal { padding: 8px; }
+    .modal-body { padding: 18px; }
+    .modal-header { padding: 18px; }
 }
 </style>
 </head>
 
 <body>
 
+<button class="mobile-menu" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+</button>
+
+<div class="layout">
+
 <!-- SIDEBAR -->
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
 
-    <img src="profile.jpeg" alt="Shubham Kumar" class="profile-img">
+    <div class="profile">
+        <img src="assets/profile.jpg" alt="Shubham Kumar"
+             onerror="this.style.display='none'">
+        <h2>Shubham <span>Kumar</span></h2>
+        <p>Aspiring Data Analyst</p>
+    </div>
 
-    <h2>Shubham <span>Kumar</span></h2>
-    <p class="role">Aspiring Data Analyst</p>
-
-    <nav class="nav">
-        <a href="#about" class="active">
-            <i class="fas fa-user"></i> About Me
-        </a>
-
-        <a href="#education">
-            <i class="fas fa-graduation-cap"></i> Education
-        </a>
-
-        <a href="#skills">
-            <i class="fas fa-tools"></i> Tech Stack
-        </a>
-
-        <a href="#experience">
-            <i class="fas fa-briefcase"></i> Experience
-        </a>
-
-        <a href="#projects">
-            <i class="fas fa-folder-open"></i> Portfolio
-        </a>
-
-        <a href="#contact">
-            <i class="fas fa-envelope"></i> Contact
-        </a>
+    <nav class="nav-links">
+        <a href="#about" class="active" onclick="closeMenu()"><i class="fas fa-user"></i> About Me</a>
+        <a href="#education" onclick="closeMenu()"><i class="fas fa-graduation-cap"></i> Education</a>
+        <a href="#skills" onclick="closeMenu()"><i class="fas fa-code"></i> Tech Stack</a>
+        <a href="#experience" onclick="closeMenu()"><i class="fas fa-briefcase"></i> Experience</a>
+        <a href="#portfolio" onclick="closeMenu()"><i class="fas fa-folder-open"></i> Portfolio</a>
+        <a href="#services" onclick="closeMenu()"><i class="fas fa-chart-line"></i> Services</a>
+        <a href="#contact" onclick="closeMenu()"><i class="fas fa-envelope"></i> Contact</a>
     </nav>
 
-    <div class="social">
-        <a href="https://github.com/datacraft-shubh" target="_blank" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-        </a>
-
-        <a href="mailto:shubham993109@gmail.com" aria-label="Email">
-            <i class="fas fa-envelope"></i>
-        </a>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/shubham-kumar-5488a8267/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/datacraft-shubh" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://wa.me/919123205480" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
     </div>
 
 </aside>
 
-<!-- MAIN CONTENT -->
-<main>
+<main class="main">
 
-    <!-- ABOUT -->
-    <section class="hero" id="about">
-        <div>
-            <p class="eyebrow">Welcome to my portfolio</p>
+<!-- ABOUT / HERO -->
+<section class="section hero" id="about">
+    <p class="hello">HELLO, WELCOME TO MY PORTFOLIO</p>
+    <h1>I'm <span>Shubham Kumar</span></h1>
+    <h3>Aspiring Data Analyst</h3>
+    <p>
+        I use SQL, Python, Excel and Power BI to explore data,
+        identify meaningful patterns and turn business problems
+        into data-driven insights. I enjoy solving analytical
+        problems and building interactive dashboards.
+    </p>
+    <div>
+        <a href="#portfolio" class="btn">Explore My Projects <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+</section>
 
-            <h1>
-                Hi, I'm <span class="blue">Shubham Kumar</span>
-            </h1>
+<!-- ABOUT DETAILS -->
+<section class="section">
+    <p class="section-label">INTRODUCTION</p>
+    <h2 class="section-title">A Little <span>About Me</span></h2>
 
-            <h2 style="margin-bottom:20px;">
-                Aspiring Data Analyst
-            </h2>
-
+    <div class="about-grid">
+        <div class="about-text">
             <p>
-                I am a Computer Science Engineering graduate interested in
-                Data Analytics. I use SQL, Python, Excel and Power BI to
-                analyze data, discover patterns and turn information into
-                meaningful business insights.
+                I am a Computer Science graduate with an interest in
+                Data Analytics and business intelligence. I work with
+                SQL, Python, Excel and Power BI to clean, analyse and
+                visualise data.
             </p>
+            <br>
+            <p>
+                My project work includes e-commerce behaviour analysis,
+                revenue analysis, funnel analysis, cohort retention and
+                customer segmentation. I am continuously improving my
+                analytical and technical skills.
+            </p>
+        </div>
 
-            <div class="buttons">
-                <a href="#projects" class="btn">Explore My Projects</a>
-                <a href="#contact" class="btn outline">Contact Me</a>
+        <div class="info-grid">
+            <div class="info-card">
+                <small>LOCATION</small>
+                <strong>Noida, Uttar Pradesh</strong>
+            </div>
+            <div class="info-card">
+                <small>DEGREE</small>
+                <strong>B.Tech - Computer Science</strong>
+            </div>
+            <div class="info-card">
+                <small>FOCUS</small>
+                <strong>Data Analytics</strong>
+            </div>
+            <div class="info-card">
+                <small>EMAIL</small>
+                <strong>shubham993109@gmail.com</strong>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- EDUCATION -->
-    <section id="education">
-        <p class="eyebrow">My academic journey</p>
+<!-- EDUCATION -->
+<section class="section" id="education">
+    <p class="section-label">MY BACKGROUND</p>
+    <h2 class="section-title">Education <span>Background</span></h2>
 
-        <h2 class="section-title">
-            Education <span>Background</span>
-        </h2>
-
-        <div class="card">
-            <h3>B.Tech - Computer Science Engineering</h3>
-            <p>Bihar Engineering University</p>
-            <p>Sher Shah Engineering College, Sasaram, Bihar</p>
-            <p>2022 – 2026 | CGPA: 7.8/10</p>
+    <div class="timeline">
+        <div class="timeline-card">
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <div class="meta">Bihar Engineering University · 2022 – 2026</div>
+            <p>
+                Completed Bachelor of Technology in Computer Science
+                and Engineering. Developed a foundation in computer
+                science, programming and analytical problem-solving.
+            </p>
+            <br>
+            <p><strong>CGPA:</strong> 7.8 / 10</p>
         </div>
-    </section>
+    </div>
 
-    <!-- SKILLS -->
-    <section id="skills">
-        <p class="eyebrow">What I work with</p>
+    <br>
+    <p class="section-label">ONLINE LEARNING</p>
+    <h2 class="section-title">Courses & <span>Certifications</span></h2>
 
-        <h2 class="section-title">
-            My <span>Tech Stack</span>
-        </h2>
-
-        <div class="skill-grid">
-
-            <div class="skill">
-                <i class="fas fa-database"></i>
-                <p>SQL</p>
-            </div>
-
-            <div class="skill">
-                <i class="fab fa-python"></i>
-                <p>Python</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-chart-column"></i>
-                <p>Power BI</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-file-excel"></i>
-                <p>Excel</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-table"></i>
-                <p>Pandas</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-chart-line"></i>
-                <p>NumPy</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-chart-area"></i>
-                <p>Matplotlib & Seaborn</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-cloud"></i>
-                <p>Google BigQuery</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-server"></i>
-                <p>MySQL</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-chart-pie"></i>
-                <p>Looker Studio</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-filter"></i>
-                <p>Funnel Analysis</p>
-            </div>
-
-            <div class="skill">
-                <i class="fas fa-users"></i>
-                <p>Cohort & RFM Analysis</p>
-            </div>
-
+    <div class="course-list">
+        <div class="course">
+            <h3>Python Programming</h3>
+            <p>MySirG</p>
         </div>
-    </section>
+        <div class="course">
+            <h3>C, C++ and Data Structures & Algorithms</h3>
+            <p>MySirG</p>
+        </div>
+        <div class="course">
+            <h3>Data Analyst Course</h3>
+            <p>CodeWithHarry</p>
+        </div>
+    </div>
+</section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-        <p class="eyebrow">Where I have worked</p>
+<!-- SKILLS -->
+<section class="section" id="skills">
+    <p class="section-label">WHAT I WORK WITH</p>
+    <h2 class="section-title">My Technical <span>Stack</span></h2>
 
-        <h2 class="section-title">
-            My <span>Experience</span>
-        </h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <i class="fas fa-database"></i>
+            <h3>SQL</h3>
+            <p>Joins, CTEs, Subqueries, Window Functions, Aggregations</p>
+        </div>
+        <div class="skill-card">
+            <i class="fab fa-python"></i>
+            <h3>Python</h3>
+            <p>Pandas, NumPy, Matplotlib, Seaborn, Data Cleaning</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Power BI</h3>
+            <p>DAX, Power Query, Data Modelling, KPI Dashboards</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-file-excel"></i>
+            <h3>Microsoft Excel</h3>
+            <p>Data Cleaning, Pivot Tables, Charts, Reporting</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-server"></i>
+            <h3>Databases</h3>
+            <p>MySQL, Google BigQuery</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-code"></i>
+            <h3>Programming</h3>
+            <p>C, C++, Data Structures & Algorithms</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Data Analysis</h3>
+            <p>Funnel, Cohort, Retention, Churn and RFM Analysis</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Visualisation</h3>
+            <p>Power BI, Looker Studio, Tableau Basics</p>
+        </div>
+        <div class="skill-card">
+            <i class="fas fa-brain"></i>
+            <h3>Problem Solving</h3>
+            <p>Analytical Thinking, Logical Reasoning, DSA</p>
+        </div>
+    </div>
+</section>
 
-        <div class="card">
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+    <p class="section-label">PROFESSIONAL JOURNEY</p>
+    <h2 class="section-title">My <span>Experience</span></h2>
+
+    <div class="timeline">
+        <div class="timeline-card">
             <h3>Python Data Analysis Intern</h3>
-
-            <p>District Administration, Bihar Government Project</p>
-            <p>December 2025 – January 2026</p>
-
-            <ul>
-                <li>Worked on Python-based data analysis tasks.</li>
-                <li>Used data analysis techniques to explore and understand datasets.</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-        <p class="eyebrow">What I have built</p>
-
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
-
-        <div class="card project">
-            <h3>E-Commerce User Behavior & Revenue Analysis</h3>
-
+            <div class="meta">District Administration Bihar Government Project · Dec 2025 – Jan 2026</div>
             <p>
-                Analyzed e-commerce user behavior, revenue, product performance,
-                conversion funnel, customer retention and RFM segments using
-                BigQuery, SQL and Power BI.
-            </p>
-
-            <span class="tag">BigQuery</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Funnel Analysis</span>
-            <span class="tag">Cohort Analysis</span>
-
-            <br>
-
-            <a href="https://github.com/datascishubham/data-analyst-projects" target="_blank">
-                View Project on GitHub <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <div class="card project">
-            <h3>Retail Product & Customer Analysis</h3>
-
-            <p>
-                Analyzed more than one million retail transactions to understand
-                sales performance, customer behavior, product trends and
-                customer segmentation.
-            </p>
-
-            <span class="tag">Excel</span>
-            <span class="tag">Python</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Power BI</span>
-
-            <br>
-
-            <a href="https://github.com/datascishubham/data-analyst-projects" target="_blank">
-                View Project on GitHub <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
-        <div class="card project">
-            <h3>Sales Analysis Dashboard</h3>
-
-            <p>
-                Explored more than 18,000 sales order records to analyze
-                sales trends and business performance using SQL, Excel
-                and Power BI.
-            </p>
-
-            <span class="tag">SQL</span>
-            <span class="tag">Excel</span>
-            <span class="tag">Power BI</span>
-
-            <br>
-
-            <a href="https://github.com/datascishubham/data-analyst-projects" target="_blank">
-                View Project on GitHub <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-        <p class="eyebrow">Let's connect</p>
-
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
-
-        <div class="contact-list">
-            <p>
-                <i class="fas fa-envelope"></i>
-                shubham993109@gmail.com
-            </p>
-
-            <p>
-                <i class="fas fa-map-marker-alt"></i>
-                Noida, Uttar Pradesh, India
-            </p>
-
-            <p>
-                <i class="fab fa-github"></i>
-                <a href="https://github.com/datacraft-shubh"
-                   style="color:var(--blue);">
-                    GitHub Profile
-                </a>
+                Worked as a Python Data Analysis Intern on a
+                government project, gaining practical exposure
+                to data analysis and working with datasets.
             </p>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        © 2026 Shubham Kumar | Data Analyst Portfolio
-    </footer>
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+    <p class="section-label">SELECTED WORK</p>
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-cover">
+                <i class="fas fa-chart-column"></i>
+                <span>HERO PROJECT · E-COMMERCE ANALYTICS</span>
+            </div>
+
+            <div class="project-content">
+                <h3>E-Commerce User Behaviour Analytics</h3>
+                <p class="highlight">
+                    Diagnosed a $36K revenue recovery opportunity
+                    across 88,000+ users.
+                </p>
+                <p>
+                    Analysed 300K events to understand conversion
+                    funnel drop-offs, customer retention and
+                    revenue opportunities.
+                </p>
+
+                <div class="tags">
+                    <span>MySQL</span>
+                    <span>Python</span>
+                    <span>Power BI</span>
+                    <span>RFM</span>
+                    <span>Cohort</span>
+                </div>
+
+                <button class="project-link" onclick="openProject()">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <p class="section-label">WHAT I CAN DO</p>
+    <h2 class="section-title">My <span>Services</span></h2>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <i class="fas fa-database"></i>
+            <h3>Data Analysis</h3>
+            <p>Explore datasets, clean data and identify useful business insights.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Dashboard Development</h3>
+            <p>Create interactive Power BI dashboards and KPI reports.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-code"></i>
+            <h3>SQL Reporting</h3>
+            <p>Use SQL queries to extract, transform and analyse business data.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Business Insights</h3>
+            <p>Translate analytical findings into clear business recommendations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <p class="section-label">GET IN TOUCH</p>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <p style="color:var(--muted); margin-bottom:25px;">
+        Have an opportunity, project or question? Feel free to connect with me.
+    </p>
+
+    <div class="contact-grid">
+        <a class="contact-item" href="mailto:shubham993109@gmail.com">
+            <i class="fas fa-envelope"></i>
+            <div><small>Email</small><strong>shubham993109@gmail.com</strong></div>
+        </a>
+
+        <a class="contact-item" href="tel:+919123205480">
+            <i class="fas fa-phone"></i>
+            <div><small>Phone</small><strong>+91 9123205480</strong></div>
+        </a>
+
+        <a class="contact-item" href="https://wa.me/919123205480" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <div><small>WhatsApp</small><strong>Chat with me</strong></div>
+        </a>
+
+        <a class="contact-item" href="https://www.linkedin.com/in/shubham-kumar-5488a8267/" target="_blank">
+            <i class="fab fa-linkedin"></i>
+            <div><small>LinkedIn</small><strong>Connect with me</strong></div>
+        </a>
+
+        <a class="contact-item" href="https://github.com/datacraft-shubh" target="_blank">
+            <i class="fab fa-github"></i>
+            <div><small>GitHub</small><strong>Explore my repositories</strong></div>
+        </a>
+    </div>
+</section>
+
+<footer>
+    Designed & built by <span>Shubham Kumar</span> · © 2026
+</footer>
 
 </main>
+</div>
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="modal" id="projectModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>E-Commerce User Behaviour Analytics</h2>
+                <p>MySQL · Python · Power BI · 300K Events · Oct–Nov 2019</p>
+            </div>
+            <button class="close-modal" onclick="closeProject()" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="metric-grid">
+                <div class="metric">
+                    <h2>93.2%</h2>
+                    <p>Sessions lost at view stage</p>
+                </div>
+                <div class="metric">
+                    <h2>1.2%</h2>
+                    <p>Month-1 retention</p>
+                </div>
+                <div class="metric">
+                    <h2>$36K</h2>
+                    <p>Estimated revenue recovery</p>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>PROBLEM STATEMENT</h3>
+                <p>
+                    An e-commerce platform with 88K+ monthly active users
+                    and $1.68M in revenue was failing to convert browsers
+                    into buyers and bring buyers back for another purchase.
+                    The objective was to identify where the funnel breaks
+                    and understand the retention problem.
+                </p>
+            </div>
+
+            <div class="modal-section">
+                <h3>APPROACH</h3>
+                <ul>
+                    <li>Built a session-level funnel using CTEs and CASE WHEN in MySQL.</li>
+                    <li>Conducted cohort retention analysis using date functions.</li>
+                    <li>Performed RFM segmentation using NTILE window functions.</li>
+                    <li>Analysed category performance and conversion opportunities.</li>
+                    <li>Created an interactive Power BI dashboard.</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>DASHBOARD PREVIEW</h3>
+
+                <div class="dashboard-tabs">
+                    <button class="active" onclick="showDashboard(0,this)">Executive Summary</button>
+                    <button onclick="showDashboard(1,this)">Funnel & Pricing</button>
+                    <button onclick="showDashboard(2,this)">Retention & RFM</button>
+                </div>
+
+                <div class="dashboard-preview">
+                    <div id="dashboardFallback">
+                        <i class="fas fa-image" style="font-size:35px;color:var(--purple);"></i>
+                        <p style="margin-top:12px;">
+                            Dashboard screenshot will appear here.
+                            <br>
+                            Add your screenshots to the assets folder.
+                        </p>
+                    </div>
+                    <img id="dashboardImage" src="" alt="Dashboard preview" hidden>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>KEY INSIGHTS</h3>
+                <ul>
+                    <li>93.2% of sessions never add to cart — a discovery problem, not only a checkout problem.</li>
+                    <li>Month-1 retention was 1.2%, indicating a major customer re-engagement opportunity.</li>
+                    <li>Smartphone category had 50K+ views and sub-2% conversion rate.</li>
+                    <li>Champions represented 0.3% of users and generated 14.3% of total revenue.</li>
+                    <li>Peak conversion was observed at 06:00 UTC (11:30 PM IST).</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>BUSINESS RECOMMENDATIONS</h3>
+                <ul>
+                    <li>Add social proof and EMI options to smartphone category pages.</li>
+                    <li>Launch a re-engagement email sequence for inactive buyers.</li>
+                    <li>Build a VIP programme for high-value Champion customers.</li>
+                    <li>Schedule promotions around the observed conversion window.</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>TOOLS USED</h3>
+                <div class="tags">
+                    <span>MySQL</span>
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Seaborn</span>
+                    <span>Power BI</span>
+                    <span>DAX</span>
+                    <span>Window Functions</span>
+                    <span>RFM Segmentation</span>
+                    <span>Cohort Analysis</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <a href="https://github.com/datacraft-shubh/data-analyst-projects/tree/main/Projects/E-Commerce%20User%20Behavior%20And%20Revenue%20Analysis" target="_blank">
+                <i class="fab fa-github"></i> View on GitHub
+            </a>
+            <button class="btn" onclick="closeProject()">Close Project</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("sidebar").classList.remove("show");
+}
+
+function openProject() {
+    document.getElementById("projectModal").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function closeProject() {
+    document.getElementById("projectModal").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+const dashboardFiles = [
+    "assets/ecommerce-executive.png",
+    "assets/ecommerce-funnel.png",
+    "assets/ecommerce-retention.png"
+];
+
+function showDashboard(index, button) {
+    document.querySelectorAll(".dashboard-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const img = document.getElementById("dashboardImage");
+    const fallback = document.getElementById("dashboardFallback");
+
+    img.hidden = true;
+    fallback.style.display = "block";
+
+    img.onload = function() {
+        img.hidden = false;
+        fallback.style.display = "none";
+    };
+
+    img.onerror = function() {
+        img.hidden = true;
+        fallback.style.display = "block";
+    };
+
+    img.src = dashboardFiles[index];
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("projectModal");
+    if (event.target === modal) closeProject();
+};
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeProject();
+});
+</script>
 
 </body>
 </html>
